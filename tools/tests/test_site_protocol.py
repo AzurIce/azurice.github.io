@@ -77,6 +77,10 @@ class ProtocolTests(unittest.TestCase):
                     self.assertEqual(response["version"], 2)
                     self.assertEqual(bool(response.get("errors")), request["version"] != 2)
                     self.assertFalse({"documents", "pages", "data", "input"} & response.keys())
+                    if request["event"] == "before_template" and request["version"] == 2:
+                        self.assertEqual(response["files"], {"css/uno.css": {"text": "body {}"}})
+                    else:
+                        self.assertNotIn("files", response)
                 process.stdin.close()
                 self.assertEqual(process.wait(timeout=5), 0)
                 self.assertEqual(process.stdout.read(), "")

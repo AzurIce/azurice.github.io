@@ -276,7 +276,6 @@ class ArtifactTests(unittest.TestCase):
     def test_assets_and_gallery_coverage(self):
         self.assertEqual((OUTPUT / "avatar.jpg").read_bytes(), (ROOT / "site/static/avatar.jpg").read_bytes())
         self.assertFalse((OUTPUT / "static/avatar.jpg").exists())
-        self.assertFalse((ROOT / "target/site-static/static").exists())
         self.assertEqual((OUTPUT / "xiv-market/index.html").read_bytes(), (ROOT / "xiv-market/index.html").read_bytes())
         self.assertFalse((OUTPUT / "xiv-market-lite").exists())
         for name in ["main.css", "site.js", "github.svg", "_notist/highlight.css"]:

@@ -8,7 +8,6 @@ content = "docs"
 output = "target/notist-site"
 templates = "site/templates"
 theme = "site"
-static_dir = "target/site-static"
 sass = "site/styles"
 data = "site/data"
 # Only handwritten data lives here; site extensions manage the generated

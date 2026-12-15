@@ -13,8 +13,9 @@ running the Rust/Trunk build first.
 - `uno.css`: frozen UnoCSS output, including preflight, utilities, icons and
   the `nav-btn` shortcut. This temporary setup does NOT regenerate UnoCSS or
   require Node packages. New utility names need a later generator integration.
-- `tools/site_assets.py`: prepare extension publishes this `uno.css` through
-  `target/site-static/css/uno.css`; Notist then collects it as an ordinary asset.
+- `tools/site_assets.py`: site extension contributes this `uno.css` as
+  `css/uno.css` in the `before_template` file set; Notist publishes it with the
+  rest of the output.
 
 Load UnoCSS first, then the SCSS output, then Notist syntax highlighting.
 Notist-specific layout, heading anchors, dialog lightbox and comment state

@@ -12,8 +12,7 @@
 - `../target/gallery-metadata/metadata.json`：生成的单文件元数据缓存，按图片内容哈希索引，不进 Git。`data/` 只保存手写站点配置。
 - `../tools/site_prepare.py`：git 时间、摘要、Typst 子集转换、虚拟入口、相册描述/时间线；不改源文件。
 - `../tools/site_summaries.py`：用同一 Notist SSG 无主题渲染文章，再提取保留 HTML 结构的卡片摘要；搜索纯文本与摘要分离。
-- `../tools/build_site.py`：重置带所有权标记的 `target/site-static/` 后运行 Notist；独立 XIV 页面由 `Notist.toml` 的 `[[site.mounts]]` 发布，主题静态资源由 Notist 直接从 `site/static/` 收集。
-- `../tools/site_assets.py`：Site prepare extension，每次构建/重建将 UnoCSS 快照原子更新到 `target/site-static/css/uno.css`，再由普通 static 管线发布。
+- `../tools/site_assets.py`：Site extension，在 `before_template` 把 UnoCSS 快照作为 `css/uno.css` 放进扩展贡献的 files 集合，不再写 `target/site-static/`。
 
 ## 临时复用旧样式
 

@@ -14,7 +14,24 @@ from site_extension import serve
 
 
 def annotation(**attrs):
-    return "@!(" + ", ".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in attrs.items()) + ")\n"
+    page_keys = ("title", "description", "template", "draft")
+    page_fields = {k: attrs[k] for k in page_keys if k in attrs}
+    extra_fields = {k: v for k, v in attrs.items() if k not in page_keys}
+    lines = []
+    if page_fields:
+        lines.append('#import "notist/ssg": Page')
+        lines.append(
+            "@!Page { "
+            + ", ".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in page_fields.items())
+            + " }"
+        )
+    if extra_fields:
+        lines.append(
+            "@!{ "
+            + ", ".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in extra_fields.items())
+            + " }"
+        )
+    return "\n".join(lines) + "\n"
 
 
 def convert_typst(source):
