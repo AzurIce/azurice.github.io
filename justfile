@@ -1,10 +1,10 @@
 set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 
 build:
-    notist --config Notist.toml build
+    notist --config Notist.toml ssg build
 
 serve:
-    notist --config Notist.toml serve
+    notist --config Notist.toml ssg serve
 
 check:
     python3 -m unittest discover -s tools/tests -v
